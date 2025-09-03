@@ -1,19 +1,9 @@
-<!DOCTYPE html>
-<html lang="en" >
-<head>
-  <meta charset="UTF-8">
-  <title>Untitled</title>
-  
-
-</head>
-<body>
-<!-- partial:index.partial.html -->
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no" />
-    <title>ImageryLayer - server side raster function | Sample | ArcGIS Maps SDK for JavaScript 4.33</title>
+    <title>Landsat 8 NDVI | ArcGIS Maps SDK for JavaScript 4.33</title>
 
     <link rel="stylesheet" href="https://js.arcgis.com/4.33/esri/themes/light/main.css" />
     <script src="https://js.arcgis.com/4.33/"></script>
@@ -55,12 +45,12 @@
        ******************************************************************/
 
       const serviceRFT = new RasterFunction({
-        functionName: "TorontoFalseColor",
+        functionName: "NDVI Colorized",
         variableName: "Raster",
       });
 
       const layer = new ImageryLayer({
-        url: "https://sampleserver6.arcgisonline.com/arcgis/rest/services/Toronto/ImageServer",
+        url: "https://landsat2.arcgis.com/arcgis/rest/services/Landsat8_Views/ImageServer",
         rasterFunction: serviceRFT,
         popupTemplate: imagePopupTemplate,
       });
@@ -77,13 +67,8 @@
       const view = new MapView({
         container: "viewDiv",
         map: map,
-        center: {
-          // autocasts as esri/geometry/Point
-          x: -8836932.6501,
-          y: 5411004.902699997,
-          spatialReference: 3857,
-        },
-        zoom: 13,
+        center: [-95, 40],
+        zoom: 7,
         popup: {
           actions: [],
         },
@@ -94,8 +79,4 @@
   <body>
     <div id="viewDiv"></div>
   </body>
-</html>
-<!-- partial -->
-  
-</body>
 </html>
